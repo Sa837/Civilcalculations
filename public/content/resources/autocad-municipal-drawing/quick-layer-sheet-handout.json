@@ -1,0 +1,51 @@
+{
+  "courseTitle": "Quick Layer Sheet — Beginners Handout",
+  "courseDescription": "The final section of the AutoCAD workshop — a one-page reference table of layer naming conventions, colors, linetypes, lineweights, and usage for beginners. Can be projected directly or printed as a handout.",
+  "targetAudience": "AutoCAD beginners — civil engineering students and junior engineers",
+  "courseObjectives": [
+    "Learn the standard layer naming convention",
+    "Set color, linetype, and lineweight for each layer",
+    "Keep drawings organized and professional"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Quick Layer Sheet — Beginners Handout",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Layer Naming Convention",
+          "content": "Layer name format: `PREFIX-DESCRIPTION`\n\n- **C-** = Civil / Architectural\n- **S-** = Structural\n- **A-** = Annotation\n\nExample: `S-COL` = Structural Column, `C-WALL-BRK` = Civil Wall (Brick).\n\nThis is a common convention used in **standard municipal drawings** — it may differ from project to project."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Layer Name", "Color", "Linetype", "Lineweight", "Use"],
+            "rows": [
+              ["`C-SITE-BOUND`", "Red (`1`)", "`CONTINUOUS`", "`0.50 mm`", "Plot / Site boundary"],
+              ["`C-SETBACK`", "Magenta (`6`)", "`DASHED`", "`0.25 mm`", "Setback line"],
+              ["`S-GRID`", "Red (`1`)", "`CENTER`", "`0.15 mm`", "Centerline / Grid"],
+              ["`S-COL`", "Cyan (`4`)", "`CONTINUOUS`", "`0.50 mm`", "RCC Column"],
+              ["`S-BEAM`", "Blue (`5`)", "`HIDDEN`", "`0.35 mm`", "Beam line"],
+              ["`C-WALL-BRK`", "White/Black (`7`)", "`CONTINUOUS`", "`0.50 mm`", "Brick wall"],
+              ["`A-DOOR-WIND`", "Green (`3`)", "`CONTINUOUS`", "`0.25 mm`", "Doors & Windows"],
+              ["`C-HATCH`", "Gray (`8`)", "`CONTINUOUS`", "`0.15 mm`", "Brick / Concrete hatch"],
+              ["`C-DIM`", "Cyan (`4`)", "`CONTINUOUS`", "`0.18 mm`", "Dimensions"],
+              ["`C-TEXT`", "White/Black (`7`)", "`CONTINUOUS`", "`0.25 mm`", "Labels & Notes"],
+              ["`C-TBLK`", "White/Black (`7`)", "`CONTINUOUS`", "`0.50 mm`", "Title Block"],
+              ["`C-VPORT`", "Gray (`8`)", "`CONTINUOUS`", "`Plot = No`", "Viewport border"]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Handout Tip",
+          "content": "Project this layer sheet **directly** and have beginners create the same layers in their own drawings — copy each layer's name, color, and lineweight.\n\nPrinting it as a handout is also useful — students will need this reference on future projects too, not just during the workshop."
+        }
+      ]
+    }
+  ]
+}

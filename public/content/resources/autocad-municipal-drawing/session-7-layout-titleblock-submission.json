@@ -1,0 +1,55 @@
+{
+  "courseTitle": "Session 7: Layout, Title Block & PDF Submission",
+  "courseDescription": "Final session — arranging sheets in paper space, inserting the title block and signature box, cleaning the file, and exporting the print-ready PDF for municipal submission.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Move drawings into Layout (paper space) viewports",
+    "Set correct plot scale per viewport",
+    "Insert title block, north arrow, legend, and signature box",
+    "Purge/audit/overkill the file",
+    "Export a clean PDF ready for submission"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 7 — Layout, Title Block & PDF Submission",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Paper Space Basics",
+          "content": "Municipal sets are submitted as **PDF sheets** — one sheet per view (site plan, floor plan, elevation, section, area statement) arranged in Layout tabs at true paper size (A3/A1).\n\nRule: **draw in Model space, arrange in Paper space.** Never scale geometry directly — scale only through viewports."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "`LAYOUT`", "Click `Layout1` tab", "Create one layout per sheet: rename tabs (e.g. `SITE PLAN`, `FLOOR PLAN`, `ELEVATION`, `SECTION`)."],
+              ["2", "`PAGESETUP`", "PAGESETUP", "Set: Printer = `DWG To PDF.pc3`, Paper = A3/A1 per sheet, Plot area = Layout, Scale = 1:1, Style table = `monochrome.ctb` (or your office CTB)."],
+              ["3", "`MVIEW`", "MV", "In paper space, draw a viewport rectangle covering the drawing area. Type `MV` → drag window → Enter."],
+              ["4", "Enter viewport", "Double-click inside viewport", "You are now in model space inside the viewport — everything you see is live model geometry."],
+              ["5", "Set viewport scale", "`ZOOM` → `S`", "Type `Z` → `S` → enter scale factor. For a 1:100 plot on A3: scale = paper_units/model_units — commonly enter `1/100XP` style or use the viewport's standard scale list (e.g. `1:100`)."],
+              ["6", "`PAN`", "`P`", "Inside the viewport, pan until the drawing is centered in the viewport frame."],
+              ["7", "Lock viewport", "`PS` → Properties", "Switch to Paper space (`PS` on status bar), select viewport → Properties → `Display locked = Yes`. Prevents accidental zoom/pan of the sheet."],
+              ["8", "Freeze in viewport", "`LAYOFF` / Layer dropdown", "Use 'Freeze in current viewport' (the sun icon per-viewport in Layer Manager) to hide layers that shouldn't print on this sheet — e.g. hide `C-VPORT` border notes, show only relevant layers."],
+              ["9", "Insert title block", "`INSERT` → I", "Insert your office/municipal title block block: project name, drawing title, sheet number, date, drawn by, checked by, scale, north arrow if needed."],
+              ["10", "Legend + signature", "`INSERT` + `TABLE`", "Add legend box and the signature block (owner/architect/engineer signature lines) per municipality format."],
+              ["11", "`PURGE`", "PU", "Remove unused layers, blocks, text styles, dimension styles → smaller, cleaner file."],
+              ["12", "`OVERKILL`", "OVERKILL", "Delete duplicate/overlapping lines left from editing — overlapping geometry causes print artifacts."],
+              ["13", "`AUDIT`", "AUDIT → Y", "Check and fix drawing database errors before export."],
+              ["14", "`PLOT`", "Ctrl + P", "Plot preview → check every sheet: correct scale, no missing layers, title block complete → export PDF."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Submission Checklist",
+          "content": "Before submitting to the municipality, verify:\n\n- [ ] Every sheet has title block with project name, sheet no., scale, date\n- [ ] North arrow on site plan & location map\n- [ ] Setbacks shown and dimensioned on site plan\n- [ ] Coverage % and FAR noted and within limits\n- [ ] Area Statement table attached\n- [ ] Door/Window schedule matches plan counts\n- [ ] All views at correct, stated scales\n- [ ] PDF exported with all fonts embedded (use `.ctb` monochrome for B/W submission)\n- [ ] File size reasonable (< ~10–20 MB typical)"
+        }
+      ]
+    }
+  ]
+}

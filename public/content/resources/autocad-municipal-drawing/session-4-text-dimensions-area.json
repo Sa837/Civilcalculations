@@ -1,0 +1,50 @@
+{
+  "courseTitle": "Day 4 — Text, Dimensions & Area Statement",
+  "courseDescription": "AutoCAD workshop Day 4 — setting text styles, adding room labels, using dimension commands, calculating areas, and creating schedule tables, step by step.",
+  "targetAudience": "AutoCAD beginners — civil engineering students and junior engineers",
+  "courseObjectives": [
+    "Use text styles and MTEXT",
+    "Create linear, aligned, and continued dimensions",
+    "Calculate plot coverage with the AREA command",
+    "Build an Area Statement table"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Day 4 — Text, Dimensions & Area Statement",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Session Overview",
+          "content": "With the drawing ready, this session covers **annotations** — text, dimensions, and the area statement. This is what makes a drawing ready for municipal submission.\n\nSet **DIMSTYLE** (`D`) first — otherwise every dimension will show up with a different font and size."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut", "Exercise in the workshop"],
+            "rows": [
+              ["1", "`STYLE`", "`ST`", "Set the font size/style for headings and room labels"],
+              ["2", "`MTEXT`", "`MT`", "Write room names (Bedroom, Kitchen, Toilet) and notes"],
+              ["3", "`DIMSTYLE`", "`D`", "Set dimension text height, arrow size, and units"],
+              ["4", "`DIMLINEAR`", "`DLI`", "Dimension straight (horizontal / vertical) distances"],
+              ["5", "`DIMALIGNED`", "DAL", "Dimension angled site boundary lines"],
+              ["6", "`DIMCONTINUE`", "`DCO`", "Create a chain of consecutive dimension lines"],
+              ["7", "`MLEADER`", "`MLD`", "Add material/structural notes with a callout arrow"],
+              ["8", "`AREA`", "`AA`", "Calculate plot area, plinth area, and ground coverage"],
+              ["9", "`LIST`", "LI", "Check the exact area and perimeter of a closed polyline"],
+              ["10", "`TABLE`", "TB", "Create the Area Statement, FAR, and Door/Window schedule"]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Instructor Note",
+          "content": "**AREA vs LIST:** `AREA` gives a quick area value, while `LIST` gives the exact area + perimeter of a selected polyline — showing both is useful for verification.\n\nThe `TABLE` (`TB`) command lets you create tables directly inside AutoCAD — building a schedule manually is time-consuming."
+        }
+      ]
+    }
+  ]
+}

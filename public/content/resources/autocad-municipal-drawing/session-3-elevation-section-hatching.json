@@ -1,0 +1,47 @@
+{
+  "courseTitle": "Day 3 — Elevation, Section & Hatching",
+  "courseDescription": "AutoCAD workshop Day 3 — projecting elevations and sections from the floor plan, defining levels, applying hatch patterns, and cleaning up construction lines, step by step.",
+  "targetAudience": "AutoCAD beginners — civil engineering students and junior engineers",
+  "courseObjectives": [
+    "Create projection lines with XLINE",
+    "Define levels (ground, plinth, sill, lintel, slab, parapet)",
+    "Fill material patterns using HATCH",
+    "Clean up construction lines for a finished drawing"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Day 3 — Elevation, Section & Hatching",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Session Overview",
+          "content": "Once the floor plan is ready, this session covers creating **elevations and sections**. Projection lines are drawn straight down/up from the floor plan using XLINE — demonstrate each step on the projector.\n\nBeginners need extra practice with **HATCH** — selecting the pattern, adjusting the scale, and picking the boundary."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut", "Exercise in the workshop"],
+            "rows": [
+              ["1", "`XLINE`", "`XL` → `V`", "Draw vertical projection lines straight down/up from the floor plan"],
+              ["2", "`OFFSET`", "O", "Define levels: Ground, Plinth, Sill (`2'-6\"`/`3'`), Lintel (`7'`), Slab, and Parapet"],
+              ["3", "`TRIM`", "TR", "Cut the extra lines in the elevation/section"],
+              ["4", "`HATCH`", "H", "Fill patterns for brick wall, RCC slab, PCC, and earth fill"],
+              ["5", "`STRETCH`", "S", "Adjust window/door heights and wall lengths"],
+              ["6", "`BREAK`", "BR", "Leave gaps between hidden lines and section cut lines"],
+              ["7", "`ERASE`", "E", "Remove construction lines once the work is done"]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Instructor Note",
+          "content": "**Level values** differ from project to project — the values here (`2'-6\"` sill, `7'` lintel) are examples. Show students how to set levels according to their own design.\n\nWhen using HATCH, test the pattern on a small area first — if the scale is wrong, the pattern looks too dense or too sparse."
+        }
+      ]
+    }
+  ]
+}

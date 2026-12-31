@@ -1,0 +1,54 @@
+{
+  "courseTitle": "Day 2 — Floor Plan Drafting (Drawing & Modifying)",
+  "courseDescription": "AutoCAD workshop Day 2 — all the essential commands for floor plan drafting: PLINE, OFFSET, RECTANG, TRIM, EXTEND, FILLET, COPY, MOVE, ROTATE, MIRROR, ARRAY, BLOCK, and INSERT.",
+  "targetAudience": "AutoCAD beginners — civil engineering students and junior engineers",
+  "courseObjectives": [
+    "Draw plot boundary and room outlines",
+    "Create walls, columns, doors, and windows",
+    "Use modify commands (TRIM, EXTEND, FILLET, MOVE, ROTATE, MIRROR)",
+    "Create and reuse blocks"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Day 2 — Floor Plan Drafting (Drawing & Modifying)",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Session Overview",
+          "content": "This is where the actual **floor plan drawing** exercise happens. Follow the steps in order — starting from the boundary and finishing with door/window block inserts gives the cleanest result.\n\n**Rule of thumb:** beginners need extra practice with **Modify commands** (TRIM, EXTEND, FILLET) — spend more time on these."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut", "Exercise in the workshop"],
+            "rows": [
+              ["1", "`PLINE`", "`PL`", "Draw the plot / site boundary (the edge of the land)"],
+              ["2", "`OFFSET`", "`O`", "Leave setbacks and create wall thicknesses inside/outside (e.g., `9\"`, `5\"` or `230mm`, `115mm`)"],
+              ["3", "`RECTANG`", "REC", "Draw column boxes (`12\"x12\"` or `300x300mm`) and room outlines"],
+              ["4", "`LINE`", "L", "Draw centerlines and reference lines"],
+              ["5", "`TRIM`", "TR", "Cut extra lines and create openings for doors/windows"],
+              ["6", "`EXTEND`", "EX", "Extend short lines up to another wall"],
+              ["7", "`FILLET`", "F → R → 0", "Join corners cleanly with a zero-radius fillet"],
+              ["8", "`COPY`", "CO", "Duplicate columns, doors, and windows"],
+              ["9", "`MOVE`", "M", "Move an object from one place to another"],
+              ["10", "`ROTATE`", "RO", "Rotate doors/furniture into position"],
+              ["11", "`MIRROR`", "MI", "Mirror symmetrical rooms and doors"],
+              ["12", "`ARRAY`", "AR", "Repeat stair steps and column grids"],
+              ["13", "`BLOCK`", "B", "Create reusable blocks for doors and windows"],
+              ["14", "`INSERT`", "I", "Place the created blocks into the plan"]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Instructor Note",
+          "content": "**BLOCK + INSERT (steps 13-14) is important** — create the door/window once as a block, then INSERT it wherever needed in the plan. This saves a lot of time on repetitive work.\n\nFor `FILLET`, remember to press `R` → `0` first — the default radius is not zero, so corners won't join cleanly unless you set it."
+        }
+      ]
+    }
+  ]
+}

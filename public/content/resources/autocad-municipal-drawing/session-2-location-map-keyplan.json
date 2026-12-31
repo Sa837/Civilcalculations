@@ -1,0 +1,52 @@
+{
+  "courseTitle": "Session 2: Location Map & Key Plan",
+  "courseDescription": "Drawing the location map (key plan) required in every municipal submission — north arrow, scale, nearby roads/landmarks, and the highlighted plot location.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Draw the location map showing plot position relative to roads and landmarks",
+    "Add a north arrow oriented to true north",
+    "Annotate scale, nearby features, and distance to landmarks",
+    "Keep the map clean enough to print on A4/A3"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 2 — Location Map & Key Plan",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "What Municipalities Require",
+          "content": "A **location map** (a.k.a. key plan or vicinity map) shows where the plot sits relative to main roads, rivers, or landmarks — usually drawn at a small scale (1:5000 to 1:10000) on the title sheet or first sheet.\n\nKeep it schematic: main roads, plot boundary, north direction, and 1–2 recognizable landmarks. Details belong on the site plan, not here."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "Layer check", "`LA`", "Activate `C-SITE-BOUND` for boundary lines and `C-TEXT` for labels."],
+              ["2", "`PLINE`", "`PL`", "Trace the plot boundary as a closed polyline (use field measurements or the survey map). Close with `C` at the last point."],
+              ["3", "`OFFSET`", "O", "Offset the boundary outward to show the road/RIGHT OF WAY along the street side."],
+              ["4", "`LINE`", "L", "Draw main road centerlines passing the plot — schematic only, not to scale-perfect."],
+              ["5", "`CIRCLE`", "C", "Mark landmarks: temple, school, chowk, river — small circles or rectangles."],
+              ["6", "`MTEXT`", "MT", "Label the plot ('SITE'), roads ('Prithvi Highway'), and landmarks with `C-TEXT` layer active."],
+              ["7", "North arrow", "`INSERT` → `I`", "Insert a north arrow block (or draw one: circle + `LINE` + triangle via `POLYGON` `POL` with 3 sides). Rotate so it points to true north."],
+              ["8", "`ROTATE`", "RO", "If needed, rotate the north arrow or whole map so north points up the sheet."],
+              ["9", "`DIMLINEAR`", "DLI", "Dimension key distances: plot frontage on the road, distance to nearest landmark/chowk."],
+              ["10", "`SCALE`", "SC", "Scale the map to fit the title block area (e.g. final print scale 1:5000)."],
+              ["11", "`HATCH`", "H", "Lightly hatch the plot polygon (e.g. SOLID at low transparency or ANSI31) so it stands out on the sheet."],
+              ["12", "`TABLE`", "TB", "Add a small legend box: road = continuous line, plot = boundary line, landmark = circle."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Common Mistakes",
+          "content": "- Drawing the location map at the same scale as the site plan (it should be much smaller)\n- Forgetting the north arrow or pointing it the wrong way\n- Too much detail — keep landmarks recognizable, not surveyed\n- Not stating the map scale anywhere on the sheet"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "courseTitle": "Session 4: Floor Plan — Walls, Doors, Windows & Rooms",
+  "courseDescription": "Complete floor plan workflow for municipal submission — exterior/interior walls, door and window blocks, room labels, and room-wise dimensions.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Draw exterior and interior walls at correct thickness",
+    "Place doors and windows as reusable blocks",
+    "Label every room and dimension all major spans",
+    "Verify room areas against schedule requirements"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 4 — Floor Plan (Walls, Doors, Windows & Rooms)",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Workflow",
+          "content": "Work **outside-in**: outer wall envelope first, then interior partitions, then openings (doors/windows), then labels and dimensions.\n\nAlways draw doors/windows as **blocks** — a door drawn once and INSERTed 10 times stays consistent and edits propagate."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "Layer setup", "`LA`", "Activate `C-WALL-BRK` for walls, `A-DOOR-WIND` for openings, `S-COL` for columns."],
+              ["2", "`RECTANG`", "REC", "Draw the outer wall envelope rectangle matching the site-plan footprint (outside face to outside face)."],
+              ["3", "`OFFSET`", "O", "Offset inward by wall thickness (e.g. 230 mm or 9\") to create inner wall face — gives wall thickness for free."],
+              ["4", "Columns", "`RECTANG`", "Draw column squares (230×230 or 300×300 mm) at grid intersections on `S-COL` layer."],
+              ["5", "`LINE`", "L", "Draw centerlines (`S-GRID` layer) through columns — these become your dimension reference grid."],
+              ["6", "Interior walls", "`LINE` / `PLINE`", "Draw partition walls between rooms. Use `LINE` for single-line then `OFFSET` both sides for thickness, or draw both faces directly."],
+              ["7", "`TRIM`", "TR", "Clean up wall intersections — trim overlapping lines so corners meet perfectly."],
+              ["8", "`FILLET`", "F → `R` → `0`", "Join wall corners: type `F`, then `R`, set radius `0`, then click both lines."],
+              ["9", "Door block — draw", "`LINE` + `ARC`", "On a scratch area: draw door leaf line (900 mm) + swing arc (quarter circle). This becomes the door symbol."],
+              ["10", "Door block — make", "`BLOCK` → `B`", "Select the door symbol → `B` → name it `DOOR-900` → pick insertion point at hinge → OK."],
+              ["11", "Place doors", "`INSERT` → `I`", "Insert `DOOR-900` at each doorway; rotate (`RO`) to swing into the correct room."],
+              ["12", "Window block", "`BLOCK`", "Same process: draw window symbol (two parallel lines + end ticks) → `B` → name `WINDOW-1200` → insert at openings."],
+              ["13", "Openings in walls", "`BREAK` / `TRIM`", "Cut wall lines where doors/windows sit so blocks sit inside real openings — or draw walls with gaps using `LINE` segments."],
+              ["14", "Room labels", "`MTEXT` → `MT`", "Label every room: Drawing Room, Bedroom, Kitchen, Toilet, Store, Stair. Match font/height to your `C-TEXT` standard."],
+              ["15", "Room dimensions", "`DLI` / `DAL` / `DCO`", "Dimension each room's clear span; use `DCO` (DimContinue) for wall-to-wall chains."],
+              ["16", "Overall dims", "`DLI`", "Add overall length/width outside the building with an offset dimension line."],
+              ["17", "`AREA`", "AA", "Click inside each closed room polygon → verify area matches your schedule (e.g. min bedroom 10 m²)."],
+              ["18", "`HATCH`", "H", "Optionally hatch wet areas (toilet/kitchen) with a light pattern to distinguish them."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Pro Tips",
+          "content": "- Draw the door swing arc on the correct side — arc shows which way the door opens\n- Keep one master block per door/window size; don't draw symbols freehand repeatedly\n- `DCO` (DimContinue) is much faster than re-running `DLI` for chains of dimensions\n- Verify every room is a **closed** boundary before running AREA — gaps give wrong results"
+        }
+      ]
+    }
+  ]
+}

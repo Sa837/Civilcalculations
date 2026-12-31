@@ -1,0 +1,54 @@
+{
+  "courseTitle": "Session 5: Elevation & Cross-Section",
+  "courseDescription": "Projecting elevations and cross-sections from the floor plan — level lines, projection geometry, hatching materials, and section cut lines for the municipal sheet set.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Project elevation and section views from the floor plan",
+    "Define all floor levels correctly",
+    "Apply material hatches (brick, RCC, PCC, earth)",
+    "Cut section lines through the plan and label them"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 5 — Elevation & Cross-Section",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Projection Logic",
+          "content": "Elevations and sections are **projected**, not invented — every vertical line comes straight down/up from the plan. Keep the floor plan visible (or on a locked layer) while projecting so you can trace accurately.\n\nStandard levels to define first: **Ground level (GL), Plinth, Sill, Lintel, Slab/roof, Parapet** — write these heights down before drawing."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "Layer check", "LA", "Use `C-VPORT`-style elevation layer or a dedicated `ELEV` layer; keep projection lines on a light layer you'll erase later."],
+              ["2", "`XLINE`", "XL → V", "Draw vertical projection lines down from the front wall of the floor plan. Type `V` for vertical constraint."],
+              ["3", "`XLINE`", "XL → H", "Draw horizontal level lines: ground line first, then plinth (+450/600 mm), sill (+900/1050 mm), lintel (+2100 mm), slab/roof (+3000 or as designed), parapet (+900 above slab)."],
+              ["4", "`TRIM`", "TR", "Trim the projection grid to the building outline — you now have the elevation skeleton."],
+              ["5", "Wall faces", "`LINE` / `PLINE`", "Draw the visible wall edges: outer face solid line, inner face lighter or hidden (`HIDDEN` linetype on `S-BEAM`-style layer)."],
+              ["6", "Openings", "`LINE` / `RECTANG`", "Draw door/window openings aligned with their plan positions — sill and lintel heights from your level lines."],
+              ["7", "`HATCH`", "H", "Hatch materials: brick wall = `AR-CONC` or brick pattern, RCC band/slab = `AR-CONC`, PCC = lighter hatch, earth below GL = `EARTH`/`ANSI31`. Set scale ~50–100 for walls."],
+              ["8", "`STRETCH`", "S", "Adjust any opening heights or wall lengths by stretching selected points."],
+              ["9", "`BREAK`", "BR", "Break lines where hidden lines pass behind visible elements."],
+              ["10", "Section cut line", "`PLINE` + arrows", "On the floor plan, draw a thick cut line (e.g. A-A) through the building where the section is taken; add arrowheads showing view direction."],
+              ["11", "Section view", "—", "Project the section the same way: everything the cut plane passes through is drawn in elevation view; material cut by the plane gets heavy hatch."],
+              ["12", "Labels", "`MTEXT` / `MLEADER`", "Label the section `SECTION A-A`, elevation `FRONT ELEVATION`, and add level annotations (+0.00, +3.00, etc.) on `C-TEXT` layer."],
+              ["13", "`DIMLINEAR`", "DLI", "Dimension overall height and key level-to-level heights on the elevation."],
+              ["14", "`ERASE`", "E", "Delete all temporary projection lines — only the finished view should remain."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Section vs Elevation",
+          "content": "- **Elevation** = what you see looking at the building from outside\n- **Section** = what you see after slicing the building with a vertical plane — shows internal construction (slab thickness, foundation, room heights)\n\nMunicipal submissions usually need **at least one section** through the main block — pick the cut where rooms, stairs, and structure are most informative."
+        }
+      ]
+    }
+  ]
+}

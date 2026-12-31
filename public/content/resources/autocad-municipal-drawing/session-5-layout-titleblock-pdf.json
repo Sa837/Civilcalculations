@@ -1,0 +1,51 @@
+{
+  "courseTitle": "Day 5 — Layout, Title Block & Final PDF Print",
+  "courseDescription": "AutoCAD workshop Day 5 — moving to paper space, setting up the page, creating viewports, inserting the title block, cleaning the drawing, and exporting the final PDF, step by step.",
+  "targetAudience": "AutoCAD beginners — civil engineering students and junior engineers",
+  "courseObjectives": [
+    "Use the Layout tab / Paper space",
+    "Set up PAGESETUP and create MVIEW viewports",
+    "Insert title block, north arrow, and legend",
+    "Clean the file with PURGE, AUDIT, and OVERKILL",
+    "Export/print the final drawing as PDF"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Day 5 — Layout, Title Block & Final PDF Print",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Session Overview",
+          "content": "The final session — making the drawing **print-ready / submission-ready**. Move from Model space to the **Layout (Paper space)** tab, where the title block, scale, and multiple views are arranged.\n\n**PDF export** is the last step — use the `DWG To PDF.pc3` printer."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut", "Exercise in the workshop"],
+            "rows": [
+              ["1", "Layout Tab", "Click `Layout1`", "Move from Model space to Paper space"],
+              ["2", "`PAGESETUP`", "`PAGESETUP`", "Printer: `DWG To PDF.pc3`, Paper: `A3`/`A1`, Scale: `1:1`, Style: `monochrome.ctb`"],
+              ["3", "`MVIEW`", "`MV`", "Create viewports for Plan, Elevation, Section, and Site plan"],
+              ["4", "`ZOOM` Scale", "`Z` → `S`", "Double-click inside a viewport and set the scale (e.g., `1:100`, `1:50`)"],
+              ["5", "Viewport Lock", "`PS`", "Switch to Paper space and lock the viewport (`Display Locked = Yes`)"],
+              ["6", "`INSERT`", "I", "Place the Title block, North arrow, Legend, and Signature box"],
+              ["7", "`PURGE`", "PU", "Remove unused layers, blocks, and styles to make the file lighter"],
+              ["8", "`AUDIT`", "`AUDIT` → `Y`", "Check the drawing for errors and fix them"],
+              ["9", "`OVERKILL`", "OVERKILL", "Remove duplicate/overlapping lines"],
+              ["10", "`PLOT`", "`Ctrl + P`", "Preview and then export/print the final PDF"]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Instructor Note",
+          "content": "**Viewport scale** is set with Zoom inside the viewport — `1:100` is common for residential plans, while site plans often use `1:500`.\n\nRun **PURGE + AUDIT + OVERKILL** at the end — the file size drops and printing becomes faster."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "courseTitle": "Session 1: Project Setup & Drawing Standards",
+  "courseDescription": "Complete setup for a municipal drawing submission — template selection, units, limits, layers, linetypes, and scales. Every command and shortcut used in the full workflow starts here.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Start a drawing with the correct template and units",
+    "Set limits and zoom extents",
+    "Configure OSNAP, ORTHO, POLAR and grid",
+    "Create the full standard layer structure",
+    "Set linetype scale for printable dashed/center lines"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 1 — Project Setup & Drawing Standards",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Before You Start",
+          "content": "Municipal drawings must follow the authority's submission standards — correct **units, scale, border, and layer discipline** are checked first. Do this setup once per project; every later session depends on it.\n\n**Shortcut legend used in this guide:** typing a command shortcut (e.g. `L` for LINE) then `Enter` runs the command. Function keys (F3/F8/F10) toggle drafting aids. `Ctrl+letter` are keyboard shortcuts."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "`NEW`", "`Ctrl + N`", "Open a new drawing. Select `acadiso.dwt` for metric (mm) municipal work — most Nepali/Indian municipalities use metric."],
+              ["2", "`UNITS`", "`UN`", "Set Units: Type = `Decimal`, Precision = `0.00`, Insertion scale = `Millimeters`. Angle = `Decimal Degrees`, precision `0.00`."],
+              ["2a", "`MEASUREMENT`", "—", "If prompted, set measurement system to `1` (Metric) so linetype/hatch definitions match ISO standards."],
+              ["3", "`LIMITS`", "`LIMITS`", "Set drawing boundary: lower-left `0,0`, upper-right e.g. `42000,29700` (A3 landscape in mm) or larger for site plans."],
+              ["4", "`ZOOM`", "`Z` → `E`", "Zoom Extents to fill the screen with the defined limits."],
+              ["5", "`DSETTINGS`", "DS", "Drafting Settings dialog: enable Grid (F7) and Snap (F9) with sensible spacing (e.g. 100 mm)."],
+              ["6", "OSNAP", "`F3`", "Turn ON Object Snaps — Endpoint, Midpoint, Center, Intersection, Perpendicular are essential for accurate municipal geometry."],
+              ["7", "ORTHO", "`F8`", "Turn ON — constrains cursor to horizontal/vertical; critical for walls and boundaries."],
+              ["8", "POLAR", "`F10`", "Turn ON — constrains to set angles (45°, 30°, etc.) for site boundaries."],
+              ["9", "`LAYER`", "`LA`", "Open Layer Properties and create the full layer set (see Quick Layer Sheet). Municipal reviewers expect consistent layer discipline."],
+              ["10", "`LTSCALE`", "LTS", "Set global linetype scale (e.g. `1` or drawing-scale dependent) so DASHED/CENTER lines print correctly."],
+              ["11", "`DIMSCALE`", "—", "Set dimension scale (or use DIMSTYLE) so dimension text prints at readable size on paper."],
+              ["12", "`SAVEAS`", "`Ctrl + Shift + S`", "Save immediately as a named project file — never work on `Drawing1.dwg`."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Checklist Before Moving On",
+          "content": "- Template = `acadiso.dwt` (metric)\n- Units = Decimal / Millimeters\n- F3, F8, F10 all ON (verify in status bar)\n- All standard layers created (C-SITE-BOUND, S-GRID, S-COL, C-WALL-BRK, A-DOOR-WIND, C-HATCH, C-DIM, C-TEXT, C-TBLK)\n- File saved with a proper project name"
+        }
+      ]
+    }
+  ]
+}

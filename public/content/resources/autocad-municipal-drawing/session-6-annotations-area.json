@@ -1,0 +1,55 @@
+{
+  "courseTitle": "Session 6: Annotations, Dimensions & Area Statement",
+  "courseDescription": "Finishing annotations for municipal submission — text styles, dimension styles, leaders, hatching, area calculations, and the official Area Statement / schedule tables.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Configure text and dimension styles once for the whole set",
+    "Dimension every view consistently",
+    "Calculate and verify all areas (plot, built-up, coverage, FAR)",
+    "Produce the Area Statement and Door/Window schedule tables"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 6 — Annotations, Dimensions & Area Statement",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Set Styles First",
+          "content": "Never annotate with default styles — set **text style** and **dimension style** once at the start of Session 6, then every annotation on every sheet stays consistent. Municipal reviewers check uniformity."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "`STYLE`", "ST", "Create/set text style: e.g. `ROMANS` or `ISOCPEUR`, height 0 (set per-use), width factor 1.0. This drives all `MTEXT`."],
+              ["2", "`DIMSTYLE`", "D", "Set dimension style: text height 2.5–3.5 mm (paper), arrow size ~2 mm, offset from origin 1 mm, decimal units 0.00. Save as `MUNICIPAL`."],
+              ["3", "`MTEXT`", "MT", "Add all labels: room names, level markers (+3.00), material callouts, drawing titles. Keep text on `C-TEXT` layer."],
+              ["4", "`DIMLINEAR`", "DLI", "Horizontal/vertical dimensions — wall lengths, room spans, overall building size."],
+              ["5", "`DIMALIGNED`", "DAL", "Aligned dimensions — angled boundaries, sloped edges."],
+              ["6", "`DIMCONTINUE`", "DCO", "Continue a dimension chain — fastest way to dimension a wall with multiple bays."],
+              ["7", "`DIMBASELINE`", "DBA", "Stack parallel dimensions (e.g. grid lines) above the first one."],
+              ["8", "`MLEADER`", "MLD", "Callout leaders for notes: material specs, structural notes ('RCC M20'), level callouts."],
+              ["9", "`HATCH`", "H", "Final hatch pass: earth, brick, RCC, PCC patterns on section/elevation; verify scale looks right when printed."],
+              ["10", "`AREA`", "AA", "Calculate: plot area, total built-up area (sum all floors), footprint area, plinth area."],
+              ["11", "`LIST`", "LI", "Verify exact area + perimeter of each closed boundary — catch gaps before submission."],
+              ["12", "Coverage & FAR", "—", "Coverage % = footprint ÷ plot × 100. FAR = total built-up ÷ plot area. Compare both against municipality limits and note results on the drawing."],
+              ["13", "`TABLE`", "TB", "Build the **Area Statement** table: floor-wise areas (plinth, carpet, circulation) summing to total built-up. Municipalities require this exact format."],
+              ["14", "`TABLE`", "TB", "Build the **Door/Window schedule**: mark, size (e.g. 900×2100), type (flush/shutter), quantity — cross-check counts against the plan."],
+              ["15", "North arrow & scale text", "`INSERT` + `MTEXT`", "Confirm every sheet has a north arrow (where applicable) and states its plot scale."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Area Statement Format",
+          "content": "Typical columns: **Floor / Room | Plinth Area | Carpet Area | Remarks**. Sum rows into totals, then total built-up = sum of all floors.\n\nAlways cross-check: sum of room areas ≈ floor plate area from `AREA` command. A mismatch means a room boundary isn't closed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "courseTitle": "Session 3: Site Plan — Boundaries, Setbacks & Coverage",
+  "courseDescription": "The site plan is the core municipal sheet — plot boundary, setbacks, building footprint, compound wall, parking, and coverage calculations drawn to scale.",
+  "targetAudience": "Civil engineering students and junior engineers preparing municipal submission drawings",
+  "courseObjectives": [
+    "Draw the plot boundary and all four setbacks",
+    "Place the building footprint respecting coverage limits",
+    "Show compound wall, gate, parking, and open space",
+    "Dimension everything and verify coverage percentage"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Session 3 — Site Plan (Boundaries, Setbacks & Coverage)",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Municipal Requirements",
+          "content": "The site plan must show: **plot boundary with dimensions, setbacks on all sides, building footprint, compound wall, main gate, parking, and open/green area**. Coverage and FAR are verified against this sheet — errors here reject the submission.\n\nTypical workflow: boundary first, setbacks second, footprint third, then everything else fits inside."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "Action — what to do and why"],
+            "rows": [
+              ["1", "Layer setup", "`LA`", "Activate `C-SITE-BOUND` for boundary/setback lines; `S-GRID` for centerlines."],
+              ["2", "`PLINE`", "PL", "Draw the closed plot boundary from survey dimensions (frontage × depth). This is the master reference — get it right first."],
+              ["3", "`OFFSET`", "O", "Offset inward on each side for setbacks. Use municipality values (e.g. front 4.5 m, sides/rear 3 m). Draw each side separately so corners stay square."],
+              ["4", "`TRIM`", "TR", "Trim the offset lines at corners so setbacks meet cleanly."],
+              ["5", "`LINE`", "L", "Draw compound wall line just inside the boundary (offset ~230 mm wall thickness from boundary)."],
+              ["6", "`PLINE`", "PL", "Draw the building footprint inside the setback zone — rectangle for simple plans, `PLINE` for L-shaped plans."],
+              ["7", "`OFFSET`", "O", "Offset footprint outward by wall thickness (e.g. 230 mm) to get the outer wall face line."],
+              ["8", "Gate opening", "`TRIM` + `LINE`", "Break the compound wall at the gate position and draw the gate swing arc (`ARC` → `A`) showing opening direction."],
+              ["9", "Parking", "`RECTANG` + `LINE`", "Draw parking bays (2.5 × 5.0 m standard car) with dividing lines in the required setback/front area."],
+              ["10", "Open space hatch", "`HATCH`", "Hatch the leftover open area lightly (e.g. GRASS/ANSI31 pattern at low scale) to distinguish built vs open area."],
+              ["11", "North arrow + scale", "`INSERT`", "Place north arrow and write the drawing scale (e.g. `SCALE 1:100`) in the title block area."],
+              ["12", "`DIMLINEAR`", "DLI", "Dimension: plot sides, each setback distance, building footprint, gate width."],
+              ["13", "`DIMALIGNED`", "DAL", "Dimension angled/irregular boundary sides."],
+              ["14", "`AREA`", "AA", "Select the building footprint → note Built-up area; select plot → Plot area; compute coverage % = built/plot × 100 and check against allowed limit."],
+              ["15", "`LIST`", "LI", "Select footprint polyline to verify exact area and perimeter before finalizing."]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Coverage Check",
+          "content": "Coverage % = (Building footprint area ÷ Plot area) × 100. If it exceeds the municipality's limit, reduce the footprint or revise the plan **before** drawing elevations — catching this on the site plan saves hours.\n\nKeep `C-SITE-BOUND` (boundary), `C-SETBACK` (setback lines, dashed magenta), and building lines on separate layers — reviewers toggle layers to check each element."
+        }
+      ]
+    }
+  ]
+}

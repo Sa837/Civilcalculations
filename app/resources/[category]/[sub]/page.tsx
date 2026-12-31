@@ -5,11 +5,10 @@ import { useMemo, useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { resources } from '../../../../lib/data/resources'
 
-// AdSlot temporarily disabled to fix chunk loading error
-// const AdSlot = dynamic(() => import('../../../../components/ads/AdSlot'), {
-//   ssr: false,
-//   loading: () => <div className="h-24 bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" />
-// })
+const AdSlot = dynamic(() => import('../../../../components/ads/AdSlot'), {
+  ssr: false,
+  loading: () => <div className="h-24 bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" />
+})
 
 interface SubPageProps {
   params: {
@@ -117,17 +116,33 @@ export default function SubPage({ params }: SubPageProps) {
     return withCode.replace(/\n/g, '<br/>')
   }
 
-  // Filter chapters by search
+  // Filter chapters by search — keeps only matching sections inside each chapter
   const filteredChapters = useMemo(() => {
-    if (!jsonData || !q.trim())
-      return jsonData?.sections?.filter((s: any) => s.type === 'chapter') || []
-    const chapters = jsonData.sections?.filter((s: any) => s.type === 'chapter') || []
-    return chapters.filter((ch: any) => {
-      const chTitle = ch.title || ''
-      const content = JSON.stringify(ch).toLowerCase()
-      return matchesSearch(chTitle + ' ' + content)
-    })
+    const chapters = jsonData?.sections?.filter((s: any) => s.type === 'chapter') || []
+    if (!q.trim()) return chapters
+    return chapters
+      .map((ch: any) => {
+        const titleMatch = matchesSearch(ch.title || '')
+        const sections = (ch.sections || []).filter((sec: any) =>
+          matchesSearch(JSON.stringify(sec)),
+        )
+        if (titleMatch && sections.length === 0) return ch
+        if (sections.length === 0) return null
+        return { ...ch, sections }
+      })
+      .filter(Boolean)
   }, [jsonData, q, matchesSearch])
+
+  // When searching, scroll to the first matching chapter (filtered list re-orders matches to top)
+  useEffect(() => {
+    if (!q.trim() || filteredChapters.length === 0) return
+    const t = setTimeout(() => {
+      document
+        .querySelector('.chapter-section')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 80)
+    return () => clearTimeout(t)
+  }, [q, filteredChapters])
 
   useEffect(() => {
     setMounted(true)
@@ -665,8 +680,7 @@ export default function SubPage({ params }: SubPageProps) {
             </div>
           </div>
 
-          {/* AdSlot temporarily disabled to fix chunk loading error */}
-{/* {mounted && <AdSlot position="inline" slotId="9285440299" className="my-4" />} */}
+          {mounted && <AdSlot position="inline" slotId="9285440299" className="my-4" />}
 
           <div className="grid gap-6 lg:grid-cols-[200px_1fr]">
             <aside className="hidden lg:block">
@@ -706,7 +720,8 @@ export default function SubPage({ params }: SubPageProps) {
                 </div>
               ) : (
                 filteredChapters.map((chapter: any, chIdx: number) => (
-                  <div id={`chapter-${chIdx}`} key={chIdx} className="chapter-section">
+                  <div key={chIdx}>
+                  <div id={`chapter-${chIdx}`} className="chapter-section">
                     <button
                       onClick={() => chIdx > 0 && toggleChapter(chIdx)}
                       className={`w-full flex items-center justify-between p-4 bg-gradient-to-r from-primary/5 to-transparent rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary/30 transition-all ${chIdx === 0 ? 'cursor-default' : 'cursor-pointer'}`}
@@ -756,13 +771,16 @@ export default function SubPage({ params }: SubPageProps) {
                       </div>
                     )}
                   </div>
+                  {!q.trim() && mounted && (chIdx === 1 || chIdx === 3) && (
+                    <AdSlot position="inline" slotId="9285440299" className="my-6" />
+                  )}
+                  </div>
                 ))
               )}
             </article>
           </div>
 
-          {/* AdSlot temporarily disabled to fix chunk loading error */}
-{/* {mounted && <AdSlot position="inline" slotId="pu-sub-bottom" className="my-6" />} */}
+          {mounted && <AdSlot position="inline" slotId="pu-sub-bottom" className="my-6" />}
 
           <style jsx>{`
             :global(.card) {

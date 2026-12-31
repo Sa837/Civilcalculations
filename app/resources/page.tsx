@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import dynamic from 'next/dynamic'
 import {
   Search,
   Filter,
@@ -21,7 +20,7 @@ import {
 import Fuse from 'fuse.js'
 import { resources, getCategoryCounts, getRegionCounts } from '../../lib/data/resources'
 import { Resource, ResourceCategory, ResourceRegion, SortOption } from '../../lib/types/resources'
-// AdSense component temporarily removed to resolve build issues
+import { AdSenseAd } from '../../components/ads/AdSenseAd'
 
 const categoryIcons = {
   Codes: BookOpen,
@@ -511,9 +510,8 @@ export default function ResourcesPage() {
       </AnimatePresence>
       {/* Bottom Horizontal Ad */}
       <div className="mt-12 py-8 border-t border-b border-slate-200/20 dark:border-slate-800/20">
-        {/* AdSenseAd temporarily disabled */}
         <div className="min-h-[280px] flex items-center justify-center rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/50">
-          <div className="text-body/60 dark:text-body-dark/60">Ad temporarily disabled</div>
+          <AdSenseAd slot="4121346160" className="w-full" />
         </div>
       </div>
     </main>

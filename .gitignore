@@ -35,4 +35,4 @@ playwright/.cache/
 
 # Vercel / Netlify
 .vercel
-.netlify
+.netlify.next/

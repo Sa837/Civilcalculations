@@ -1,0 +1,47 @@
+{
+  "courseTitle": "Day 1 — Basic Setup & Interface (Page Setup)",
+  "courseDescription": "The first session of the AutoCAD workshop — opening a new drawing file, setting units, defining drawing limits, creating layers, and configuring basic interface settings, step by step in table format.",
+  "targetAudience": "AutoCAD beginners — civil engineering students and junior engineers",
+  "courseObjectives": [
+    "Open a new drawing file",
+    "Set drawing units (mm / feet-inch)",
+    "Define drawing limits",
+    "Create layers and get ready for drafting"
+  ],
+  "sections": [
+    {
+      "type": "chapter",
+      "level": 2,
+      "title": "Day 1 — Basic Setup & Interface (Page Setup)",
+      "sections": [
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Session Overview",
+          "content": "This session covers all the basic setup work needed before starting a drawing. **While projecting**, go through each step: the instructor types the command and beginners repeat it on their own systems.\n\n**Important:** Always check that you pick the correct **template (DWT)** when starting a drawing. Use `acadiso.dwt` for metric projects and `acad.dwt` for imperial (feet-inch) projects."
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": ["Step", "Command", "Shortcut / Key", "What beginners should do"],
+            "rows": [
+              ["1", "`NEW`", "`Ctrl + N`", "Choose `acadiso.dwt` (Metric / mm) or `acad.dwt` (Imperial / feet-inch)"],
+              ["2", "`UNITS`", "`UN`", "Set Length Type (`Architectural` or `Decimal`), Precision, and Insertion Scale (`Inches` / `mm`)"],
+              ["3", "`LIMITS`", "`LIMITS`", "Set lower-left corner `0,0` and upper-right corner (e.g., `100',100'` or `50000,50000`)"],
+              ["4", "`ZOOM`", "`Z` → `Enter` → `A`", "Zoom so the full drawing area fills the screen"],
+              ["5", "`DSETTINGS`", "DS", "Turn ON `F3` (OSNAP), `F8` (ORTHO), and `F10` (POLAR)"],
+              ["6", "`LAYER`", "LA", "Create layers for Wall, Column, Door/Window, Dim, Text, and Hatch"],
+              ["7", "`LTSCALE`", "LTS", "Set the scale so dashed and center lines display correctly"]
+            ]
+          }
+        },
+        {
+          "type": "notes",
+          "level": 3,
+          "title": "Instructor Note",
+          "content": "**LAYER (step 6) is important** — all drawings in the workshop should be made on separate layers. Refer to the **Quick Layer Sheet** (last section) for the detailed layer list.\n\nShortcut keys (F3, F8, F10) can also be toggled by clicking the status bar — showing beginners both methods is helpful."
+        }
+      ]
+    }
+  ]
+}
