@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AdSenseAd } from '../components/ads/AdSenseAd'
 import {
   Calculator,
   RotateCcw,
@@ -225,6 +226,13 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Horizontal Ad */}
+      <section className="px-6 py-8">
+        <div className="mx-auto max-w-4xl">
+          <AdSenseAd slot="4121346160" className="w-full" />
         </div>
       </section>
 

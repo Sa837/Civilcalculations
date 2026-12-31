@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import ConcreteCalculator from '@/components/calculators/concrete-calculator'
 import SteelReinforcementCalculator from '@/components/calculators/steel-reinforcement-calculator'
+import { AdSenseAd } from '@/components/ads/AdSenseAd'
 
 type Params = { params: { slug: string } }
 
@@ -50,6 +51,9 @@ export default function CalculatorDetail({ params }: Params) {
         </div>
         <div className="mx-auto max-w-4xl px-6">{UnitToggle}</div>
         <ConcreteCalculator />
+        <div className="mx-auto mt-8 max-w-4xl px-6">
+          <AdSenseAd slot="4121346160" className="w-full" />
+        </div>
       </main>
     )
   }
@@ -61,6 +65,9 @@ export default function CalculatorDetail({ params }: Params) {
         </div>
         <div className="mx-auto max-w-4xl px-6">{UnitToggle}</div>
         <SteelReinforcementCalculator globalUnit={globalUnit} />
+        <div className="mx-auto mt-8 max-w-4xl px-6">
+          <AdSenseAd slot="4121346160" className="w-full" />
+        </div>
       </main>
     )
   }
@@ -115,6 +122,9 @@ export default function CalculatorDetail({ params }: Params) {
             </details>
           )}
         </div>
+      </div>
+      <div className="mt-8">
+        <AdSenseAd slot="4121346160" className="w-full" />
       </div>
     </main>
   )
